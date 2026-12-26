@@ -8,29 +8,36 @@ if(NOT DEFINED CMAKE_TOOLCHAIN_FILE)
   endif()
 endif()
 
-project(basic_program)
+project(funkinvita)
 include("${VITASDK}/share/vita.cmake" REQUIRED)
 
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wl,-q -Wall -O3 -fno-inline -fno-builtin")
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-rtti -fno-exceptions")
+set(VITA_APP_NAME "Funkin' Vita")
+set(VITA_TITLEID  "FNFV69420")
+set(VITA_VERSION  "01.00")
 
-enable_language(C ASM)
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -std=gnu11")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
+
+include_directories(
+  ../common
+)
 
 add_executable(${PROJECT_NAME}
   src/main.c
 )
 
 target_link_libraries(${PROJECT_NAME}
-  SceLibKernel_stub
 )
 
-set_target_properties(${PROJECT_NAME}
-  PROPERTIES LINK_FLAGS "-nostdlib"
+vita_create_self(${PROJECT_NAME}.self ${PROJECT_NAME})
+vita_create_vpk(${PROJECT_NAME}.vpk ${VITA_TITLEID} ${PROJECT_NAME}.self
+  VERSION ${VITA_VERSION}
+  NAME ${VITA_APP_NAME}
+  FILE sce_sys/icon0.png sce_sys/icon0.png
+  FILE sce_sys/pic0.png sce_sys/pic0.png
+  FILE sce_sys/livearea/contents/bg.png sce_sys/livearea/contents/bg.png
+  FILE sce_sys/livearea/contents/logo0.png sce_sys/livearea/contents/logo0.png
+  FILE sce_sys/livearea/contents/logo1.png sce_sys/livearea/contents/logo1.png
+  FILE sce_sys/livearea/contents/startup.png sce_sys/livearea/contents/startup.png
+  FILE sce_sys/livearea/contents/template.xml sce_sys/livearea/contents/template.xml
 )
-
-vita_create_self(eboot.bin ${PROJECT_NAME}
-  CONFIG exports.yml
-  UNSAFE
-)
-
-vita_create_stubs(stubs ${PROJECT_NAME} exports.yml)
