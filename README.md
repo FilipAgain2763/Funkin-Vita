@@ -15,5 +15,7 @@ No AI was used in the making of this project.
 
 # Credits
 FSVAnim (me!) - For Funkin-Vita.
+
 cy - For this project's inspiration, FunkinCpp.
+
 Funkin' Team - For the original game.
